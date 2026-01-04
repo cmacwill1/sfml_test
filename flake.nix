@@ -12,10 +12,21 @@
       devShells."x86_64-linux".default = pkgs.mkShell {
       stdenv = pkgs.clangStdenv; #using clang
 
-      nativeBuildInputs = [
-        pkgs.cmake
-        pkgs.clang
-        pkgs.clang-tools
+      nativeBuildInputs = with pkgs; [
+        cmake
+        clang
+        clang-tools
+        pkg-config
+        sfml
+        xorg.libXrandr
+        xorg.libXcursor
+        xorg.libXi
+        udev
+        flac
+        libvorbis
+        freetype
+        mesa
+        libGL
       ];
 
       shellHook = ''
